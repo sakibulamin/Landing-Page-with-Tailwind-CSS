@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penguins Fashion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#7CB518',
+              lime: '#A8D325',
+              cream: '#F7F5EE',
+              dark: '#1A1A1A',
+              muted: '#6B6B6B',
+            }
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease forwards',
+            'fade-in': 'fadeIn 0.4s ease forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .product-card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .card-overlay {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    img {
+      transition: transform 0.4s ease;
+    }
+
+    .hero-text {
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .hero-sub {
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+
+    .hero-btn {
+      animation: fadeUp 0.7s ease 0.5s both;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-cream text-brand-dark">
+
+  <!-- Nav section -->
+  <nav class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-brand-green font-display font-black text-xl tracking-tight"> Penguins</span>
+        <span class="text-brand-dark font-body font-light text-sm tracking-widest uppercase">Fashion</span>
+      </div>
+      <div class="hidden md:flex gap-8 text-sm font-medium text-brand-muted">
+        <a href="#" class="hover:text-brand-green transition-colors">Home</a>
+        <a href="#" class="hover:text-brand-green transition-colors">Shop</a>
+        <a href="#" class="hover:text-brand-green transition-colors">About</a>
+        <a href="#" class="hover:text-brand-green transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="p-2 rounded-full hover:bg-gray-100 transition">
+          <svg class="w-5 h-5 text-brand-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+          </svg>
+        </button>
+        <button class="p-2 rounded-full hover:bg-gray-100 transition relative">
+          <svg class="w-5 h-5 text-brand-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 6h13M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+          </svg>
+         
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO Section -->
+  <section class="bg-gradient-to-br from-[#f0f5e0] via-brand-cream to-[#eef7d0] overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-16 flex flex-col md:flex-row items-center gap-8 relative">
+      <div class="flex-1 z-10">
+        <p class="text-brand-green font-body font-semibold text-sm uppercase tracking-widest mb-3">New Season</p>
+        <h1 class="hero-text font-display font-black text-5xl md:text-6xl leading-tight text-brand-dark mb-4">
+          Be The
+          <span class="text-brand-green">Penguins</span><br />
+          Of Winter
+        </h1>
+        <p class="hero-sub text-brand-muted font-body text-base max-w-xs mb-8 leading-relaxed">
+          Discover our exclusive winter collection — bold cuts, refined textures, unforgettable style.
+        </p>
+        <div class="hero-btn flex gap-3">
+          <button
+            class="bg-brand-green hover:bg-brand-lime text-white font-semibold px-7 py-3 rounded-full transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-sm">
+            Shop Now
+          </button>
+          <button
+            class="border-2 border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white font-semibold px-7 py-3 rounded-full transition-all duration-200 text-sm">
+            View Lookbook
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 flex justify-center relative">
+        <div
+          class="w-64 h-64 md:w-80 md:h-80 bg-brand-green rounded-full opacity-10 absolute top-0 right-0 -z-0 blur-3xl">
+        </div>
+        <div
+          class="relative z-10 bg-white rounded-3xl shadow-2xl overflow-hidden w-56 h-72 md:w-64 md:h-80 flex items-center justify-center border border-gray-100">
+          <img src="image/card-3.jpeg" alt="Model"
+            class="object-cover w-full h-full" />
+          <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur rounded-xl px-3 py-2">
+            <p class="text-xs font-semibold text-brand-dark">Winter Collection '26</p>
+            <p class="text-xs text-brand-green font-bold">From $49.99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WINTER JACKETS -->
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="font-display font-bold text-2xl md:text-3xl text-brand-dark">Winter Jackets</h2>
+
+      </div>
+      <a href="#" class="text-brand-green text-sm font-semibold hover:underline">View All →</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <!-- Card 1 -->
+      <div
+        class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer border border-gray-100">
+        <div class="relative overflow-hidden h-44">
+          <img src="image/card-1.jpeg" alt="Yellow Jacket" class="w-full h-full object-cover" />
+          <div class="card-overlay absolute inset-0 bg-brand-dark/40 flex items-center justify-center gap-2">
+            <button
+              class="bg-white text-brand-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-green hover:text-white transition">Quick
+              Add</button>
+          </div>
+
+        </div>
+        <div class="p-3">
+          <p class="font-semibold text-sm text-brand-dark truncate">Brown Color Jacket</p>
+          <p class="text-brand-muted text-xs mb-2">Winter 2026</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-green font-bold text-sm">$89.99</span>
+            <button class="bg-brand-green text-white text-xs px-3 py-2 rounded-full hover:bg-brand-lime transition">Add
+              to Card</button>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Card 2 -->
+      <div
+        class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer border border-gray-100">
+        <div class="relative overflow-hidden h-44">
+          <img src="image/card-3.jpeg" alt="Red Jacket" class="w-full h-full object-cover" />
+          <div class="card-overlay absolute inset-0 bg-brand-dark/40 flex items-center justify-center">
+            <button
+              class="bg-white text-brand-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-green hover:text-white transition">Quick
+              Add</button>
+          </div>
+
+        </div>
+        <div class="p-3">
+          <p class="font-semibold text-sm text-brand-dark truncate">Velvet Bomber Jacket</p>
+          <p class="text-brand-muted text-xs mb-2">Classic Series</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-green font-bold text-sm">$124.99</span>
+            <button class="bg-brand-green text-white  text-xs px-3 py-1 rounded-full hover:bg-brand-lime transition">Add
+              to Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div
+        class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer border border-gray-100">
+        <div class="relative overflow-hidden h-44">
+          <img src="image/card-6.jpeg" alt="Burgundy Jacket" class="w-full h-full object-cover" />
+          <div class="card-overlay absolute inset-0 bg-brand-dark/40 flex items-center justify-center">
+            <button
+              class="bg-white text-brand-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-green hover:text-white transition">Quick
+              Add</button>
+          </div>
+          <span
+            class="absolute top-2 left-2 bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">SALE</span>
+        </div>
+        <div class="p-3">
+          <p class="font-semibold text-sm text-brand-dark truncate">Leather Jacket</p>
+          <p class="text-brand-muted text-xs mb-2">Evening Collection</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-brand-green font-bold text-sm">$79.99</span>
+              <span class="text-gray-400 text-xs line-through ml-1">$110</span>
+            </div>
+            <button class="bg-brand-green text-white text-xs px-3 py-1 rounded-full hover:bg-brand-lime transition">Add
+              to Card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Woman Section -->
+  <section class="max-w-6xl mx-auto px-4 py-4 pb-14">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="font-display font-bold text-2xl md:text-3xl text-brand-dark">Our Picks</h2>
+
+      </div>
+      <a href="#" class="text-brand-green text-sm font-semibold hover:underline">View All →</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <!-- Card-5 -->
+      <div
+        class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer border border-gray-100">
+        <div class="relative overflow-hidden h-44">
+          <img src="image/download.jpeg" alt="Ski Jacket" class="w-full h-full object-cover" />
+          <div class="card-overlay absolute inset-0 bg-brand-dark/40 flex items-center justify-center">
+            <button
+              class="bg-white text-brand-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-green hover:text-white transition">Quick
+              Add</button>
+          </div>
+        </div>
+        <div class="p-3">
+          <p class="font-semibold text-sm text-brand-dark truncate">Alpine Ski Jacket</p>
+          <p class="text-brand-muted text-xs mb-2">Sport Series</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-green font-bold text-sm">$149.99</span>
+            <button class="bg-brand-green text-white text-xs px-3 py-1 rounded-full hover:bg-brand-lime transition">Add
+              to Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-6 -->
+      <div
+        class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer border border-gray-100">
+        <div class="relative overflow-hidden h-44">
+          <img src="image/download (1).jpeg" alt="Beige Jacket" class="w-full h-full object-cover" />
+          <div class="card-overlay absolute inset-0 bg-brand-dark/40 flex items-center justify-center">
+            <button
+              class="bg-white text-brand-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-green hover:text-white transition">Quick
+              Add</button>
+          </div>
+        </div>
+        <div class="p-3">
+          <p class="font-semibold text-sm text-brand-dark truncate">Urban Trench Coat</p>
+          <p class="text-brand-muted text-xs mb-2">Minimalist Edit</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-green font-bold text-sm">$99.99</span>
+            <button class="bg-brand-green text-white text-xs px-3 py-1 rounded-full hover:bg-brand-lime transition">Add
+              to Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card-7 -->
+      <div
+        class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer border border-gray-100 col-span-2 md:col-span-1">
+        <div class="relative overflow-hidden h-44">
+          <img src="image/download (2).jpeg" alt="Grey Coat" class="w-full h-full object-cover" />
+          <div class="card-overlay absolute inset-0 bg-brand-dark/40 flex items-center justify-center">
+            <button
+              class="bg-white text-brand-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-green hover:text-white transition">Quick
+              Add</button>
+          </div>
+        </div>
+        <div class="p-3">
+          <p class="font-semibold text-sm text-brand-dark truncate">Slate Wool Overcoat</p>
+          <p class="text-brand-muted text-xs mb-2">Premium Line</p>
+          <div class="flex items-center justify-between">
+            <span class="text-brand-green font-bold text-sm">$199.99</span>
+            <button
+              class="bg-brand-green text-white text-xs px-3 py-1 rounded-full hover:bg-brand-lime transition">Add to Card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- service section -->
+  <!-- Left Side -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <section class="bg-white py-10 px-8">
+        <div class="space-y-8">
+
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-brand-green/10 rounded-full flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5 8h14M5 8a2 2 0 1 1 0-4h14a2 2 0 1 1 0 4M5 8l1 12h12L19 8" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-brand-dark">Free Shipping</p>
+              <p class="text-brand-muted text-xs">On all orders over $50</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-brand-green/10 rounded-full flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582M20 20v-5h-.581M4.582 9A8 8 0 1 1 19.418 15" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-brand-dark">Free Exchanges</p>
+              <p class="text-brand-muted text-xs">Easy 30-day returns</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-brand-green/10 rounded-full flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-brand-dark">Customer Care</p>
+              <p class="text-brand-muted text-xs">24/7 support available</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+      <!-- Right Side -->
+      <div class="relative">
+        <img src="image/download (3).jpeg" alt="illustration" class=" rounded-xl" />
+      </div>
+  </section>
+  <!-- FOOTER -->
+  <footer class="bg-brand-dark text-white py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-display font-black text-lg text-brand-green"> Penguins Fashion</p>
+        <p class="text-gray-400 text-xs mt-1">© 2026 sakibul Amin.</p>
+      </div>
+      <div class="flex gap-6 text-sm text-gray-400">
+        <a href="#" class="hover:text-brand-green transition-colors">Privacy</a>
+        <a href="#" class="hover:text-brand-green transition-colors">Terms</a>
+        <a href="#" class="hover:text-brand-green transition-colors">Support</a>
+      </div>
+    </div>
+  </footer>
+ 
+
+
+</body>
+
+</html>
